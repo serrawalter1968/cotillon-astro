@@ -1,0 +1,231 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { productos, getProductosDestacados, categorias } from '../data/productos.js';
+
+const destacados = getProductosDestacados();
+
+const categoriaIconos: Record<string, string> = {
+  'Kits': '🎁',
+  'Decoración': '🎨',
+  'Globos': '🎈',
+  'Accesorios': '🎭',
+  'Velas': '🕯️',
+  'Piñatas': '🪅',
+  'Manteles': '🍽️',
+  'Disfraces': '👑',
+};
+---
+
+<Layout title="Cotillón Festi - Todo para tu fiesta">
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden min-h-[90vh] flex items-center">
+    <div class="absolute inset-0 gradient-bg-rainbow opacity-90"></div>
+
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="confetti left-[10%] bg-yellow-400 rounded-full" style="animation-duration: 4s; animation-delay: 0s;"></div>
+      <div class="confetti left-[25%] bg-pink-400 w-3 h-3" style="animation-duration: 5s; animation-delay: 1s;"></div>
+      <div class="confetti left-[40%] bg-green-400 rounded-full" style="animation-duration: 3.5s; animation-delay: 0.5s;"></div>
+      <div class="confetti left-[55%] bg-blue-400 w-3 h-3" style="animation-duration: 4.5s; animation-delay: 2s;"></div>
+      <div class="confetti left-[70%] bg-red-400 rounded-full" style="animation-duration: 3s; animation-delay: 1.5s;"></div>
+      <div class="confetti left-[85%] bg-purple-400 w-3 h-3" style="animation-duration: 5.5s; animation-delay: 0.3s;"></div>
+      <div class="confetti left-[15%] bg-orange-400 rounded-full" style="animation-duration: 4.2s; animation-delay: 2.5s;"></div>
+      <div class="confetti left-[60%] bg-yellow-300 w-3 h-3" style="animation-duration: 3.8s; animation-delay: 1.2s;"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="text-white">
+          <div class="animate-fade-in-up">
+            <span class="inline-block bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-semibold mb-6">
+              🎉 Todo para tu evento especial
+            </span>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+              Hacemos tu
+              <span class="block text-yellow-300">fiesta</span>
+              inolvidable
+            </h1>
+            <p class="text-xl text-white/90 mb-8 max-w-lg">
+              Encontrá todo lo que necesitás para tu celebración: decoración, globos, piñatas,
+              kits temáticos y mucho más al mejor precio.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#productos" class="bg-white text-pink-500 font-bold px-8 py-4 rounded-full hover:bg-yellow-300 hover:text-gray-900 transform hover:scale-105 transition-all duration-300 shadow-xl">
+                Ver Productos
+              </a>
+              <a href="/contacto" class="bg-white/20 backdrop-blur-sm text-white font-bold px-8 py-4 rounded-full border-2 border-white/50 hover:bg-white/30 transform hover:scale-105 transition-all duration-300">
+                Contactanos
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden md:block relative">
+          <div class="relative">
+            <div class="w-80 h-80 bg-white/20 backdrop-blur-sm rounded-full absolute -top-10 -left-10 animate-float"></div>
+            <div class="w-60 h-60 bg-white/10 backdrop-blur-sm rounded-full absolute -bottom-5 -right-5 animate-float-delay"></div>
+            <div class="w-40 h-40 bg-yellow-300/30 backdrop-blur-sm rounded-full absolute top-1/2 left-1/2 animate-float-delay-2"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-9xl animate-bounce-slow">
+              🎊
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS CON FILTROS -->
+  <section id="productos" class="py-20 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="section-title">Nuestros Productos</h2>
+      <p class="section-subtitle">
+        Explorá nuestro catálogo completo y filtrá por categoría
+      </p>
+
+      <!-- Filtros de categoría -->
+      <div id="category-filters" class="flex flex-wrap justify-center gap-3 mb-10">
+        <button
+          data-category="todos"
+          class="filter-btn active px-5 py-2 rounded-full font-medium transition-all duration-200 cursor-pointer"
+        >
+          Todos ({productos.length})
+        </button>
+        {categorias.map(cat => (
+          <button
+            data-category={cat}
+            class="filter-btn px-5 py-2 rounded-full font-medium transition-all duration-200 cursor-pointer"
+          >
+            {categoriaIconos[cat] || '🎉'} {cat} ({productos.filter(p => p.categoria === cat).length})
+          </button>
+        ))}
+      </div>
+
+      <!-- Grid de productos -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {productos.map(prod => (
+          <div class="product-item" data-category={prod.categoria}>
+            <ProductCard producto={prod} />
+          </div>
+        ))}
+      </div>
+
+      <!-- Mensaje sin resultados -->
+      <div id="no-results" class="hidden text-center py-12">
+        <div class="text-6xl mb-4">🔍</div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-2">No hay productos</h3>
+        <p class="text-gray-600">Probá con otra categoría.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ ELEGIRNOS -->
+  <section class="py-20 bg-white index-why-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="section-title index-why-title">¿Por qué elegirnos?</h2>
+      <p class="section-subtitle index-why-subtitle">
+        Más de 10 años haciendo felices a nuestros clientes en cada celebración
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="index-why-card why-us-card text-center p-8 rounded-2xl bg-gradient-to-br from-pink-50 to-rose-50 hover:shadow-lg transition-shadow">
+          <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+            💰
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Mejores Precios</h3>
+          <p class="text-gray-600">
+            Ofrecemos precios competitivos en todos nuestros productos.
+          </p>
+        </div>
+
+        <div class="index-why-card why-us-card text-center p-8 rounded-2xl bg-gradient-to-br from-violet-50 to-purple-50 hover:shadow-lg transition-shadow">
+          <div class="w-16 h-16 bg-gradient-to-br from-violet-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+            🎨
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Gran Variedad</h3>
+          <p class="text-gray-600">
+            Miles de productos disponibles con temática infantil, adulta y eventos especiales.
+          </p>
+        </div>
+
+        <div class="index-why-card why-us-card text-center p-8 rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-50 hover:shadow-lg transition-shadow">
+          <div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-yellow-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+            🚚
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Envío Rápido</h3>
+          <p class="text-gray-600">
+            Entregamos tu pedido en tiempo récord para tu evento.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 relative overflow-hidden index-cta">
+    <div class="absolute inset-0 gradient-bg-pink"></div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-6">
+        ¿Tenés un evento especial?
+      </h2>
+      <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+        Contactanos y te ayudamos a armar el paquete perfecto para tu celebración.
+        ¡Presupuestos sin cargo!
+      </p>
+      <a href="/contacto" class="bg-white text-pink-500 font-bold px-10 py-4 rounded-full hover:bg-yellow-300 hover:text-gray-900 transform hover:scale-105 transition-all duration-300 shadow-xl inline-block">
+        Solicitar Presupuesto →
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .filter-btn {
+    @apply bg-white text-gray-700 hover:bg-pink-50 hover:text-pink-500 shadow;
+  }
+
+  .filter-btn.active {
+    @apply bg-gradient-to-r from-pink-500 to-violet-500 text-white shadow-lg;
+  }
+
+  .product-item {
+    transition: all 0.3s ease;
+  }
+
+  .product-item.hidden-item {
+    display: none;
+  }
+</style>
+
+<script>
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const productItems = document.querySelectorAll('.product-item');
+  const noResults = document.getElementById('no-results');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const category = btn.getAttribute('data-category');
+      let visibleCount = 0;
+
+      productItems.forEach(item => {
+        const itemCategory = item.getAttribute('data-category');
+        if (category === 'todos' || itemCategory === category) {
+          item.classList.remove('hidden-item');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden-item');
+        }
+      });
+
+      if (noResults) {
+        if (visibleCount === 0) {
+          noResults.classList.remove('hidden');
+        } else {
+          noResults.classList.add('hidden');
+        }
+      }
+    });
+  });
+</script>

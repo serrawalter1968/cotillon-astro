@@ -1,0 +1,104 @@
+---
+interface Props {
+  producto: {
+    id: number;
+    nombre: string;
+    categoria: string;
+    precio: number;
+    imagen: string;
+    descripcion: string;
+    colores: string[];
+  };
+}
+
+const { producto } = Astro.props;
+
+function formatPrice(price: number): string {
+  return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 0 }).format(price);
+}
+---
+
+<div class="card-product group hover-lift hover-glow" data-product-id={producto.id}>
+  <div class="relative overflow-hidden bg-gradient-to-br from-pink-50 via-purple-50 to-violet-50">
+    <img
+      src={producto.imagen}
+      alt={producto.nombre}
+      class="w-full h-56 object-cover product-image"
+      loading="lazy"
+    />
+    <div class="absolute top-3 right-3 z-10">
+      <span class="bg-white/90 backdrop-blur-sm text-pink-500 text-xs font-bold px-3 py-1 rounded-full shadow transform transition-transform duration-300 group-hover:scale-110">
+        {producto.categoria}
+      </span>
+    </div>
+    <div class="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+      <span class="text-3xl animate-bounce-slow">✨</span>
+    </div>
+  </div>
+
+  <div class="p-5">
+    <h3 class="text-lg font-bold text-gray-800 mb-2 group-hover:text-pink-600 transition-colors duration-300">
+      {producto.nombre}
+    </h3>
+    <p class="text-gray-600 text-sm mb-4 line-clamp-2 group-hover:text-gray-700 transition-colors duration-300">{producto.descripcion}</p>
+
+    <div class="flex flex-wrap gap-1 mb-4">
+      {producto.colores.slice(0, 3).map(color => (
+        <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full group-hover:bg-pink-100 group-hover:text-pink-600 transition-colors duration-300">{color}</span>
+      ))}
+    </div>
+
+    <div class="flex items-center justify-between">
+      <span class="text-2xl font-extrabold text-gradient group-hover:animate-pulse-soft">
+        {formatPrice(producto.precio)}
+      </span>
+      <button
+        class="btn-primary text-sm px-5 py-2 group-hover:animate-wiggle add-to-cart-btn"
+        data-product-id={producto.id}
+        data-product-name={producto.nombre}
+        data-product-price={producto.precio}
+        data-product-image={producto.imagen}
+      >
+        Agregar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initAddToCart() {
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = btn as HTMLButtonElement;
+        const product = {
+          id: Number(target.dataset.productId),
+          nombre: target.dataset.productName || '',
+          precio: Number(target.dataset.productPrice),
+          imagen: target.dataset.productImage || '',
+          cantidad: 1,
+        };
+
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const existing = cart.find((item: any) => item.id === product.id);
+
+        if (existing) {
+          existing.cantidad++;
+        } else {
+          cart.push(product);
+        }
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+        window.dispatchEvent(new CustomEvent('cart-updated'));
+
+        btn.textContent = '¡Agregado!';
+        setTimeout(() => {
+          btn.textContent = 'Agregar';
+        }, 1500);
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initAddToCart);
+  initAddToCart();
+</script>

@@ -1,0 +1,49 @@
+---
+---
+<button class="cart-icon-btn relative p-2 rounded-full hover:bg-pink-50 transition-all duration-300 group" aria-label="Carrito de compras">
+  <svg class="w-6 h-6 text-gray-700 group-hover:text-pink-500 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z" />
+  </svg>
+  <span class="cart-count absolute -top-1 -right-1 bg-pink-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center opacity-0 transition-all duration-300 transform scale-0">
+    0
+  </span>
+</button>
+
+<script>
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const totalItems = cart.reduce((sum: number, item: any) => sum + item.cantidad, 0);
+    const countEl = document.querySelector('.cart-count');
+
+    if (countEl) {
+      if (totalItems > 0) {
+        countEl.textContent = totalItems.toString();
+        countEl.classList.remove('opacity-0', 'scale-0');
+        countEl.classList.add('opacity-100', 'scale-100');
+      } else {
+        countEl.classList.remove('opacity-100', 'scale-100');
+        countEl.classList.add('opacity-0', 'scale-0');
+      }
+    }
+  }
+
+  function openCartDrawer() {
+    document.getElementById('cart-drawer')?.classList.remove('translate-x-full');
+    document.getElementById('cart-overlay')?.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function initCartIcon() {
+    document.querySelectorAll('.cart-icon-btn').forEach(btn => {
+      btn.addEventListener('click', openCartDrawer);
+    });
+  }
+
+  window.addEventListener('cart-updated', updateCartCount);
+  document.addEventListener('astro:page-load', () => {
+    updateCartCount();
+    initCartIcon();
+  });
+  updateCartCount();
+  initCartIcon();
+</script>

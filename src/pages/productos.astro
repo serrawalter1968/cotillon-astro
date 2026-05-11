@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { productos, categorias } from '../data/productos.js';
+
+const categoriaIconos = {
+  'Kits': '🎁',
+  'Decoración': '🎨',
+  'Globos': '🎈',
+  'Accesorios': '🎭',
+  'Velas': '🕯️',
+  'Piñatas': '🪅',
+  'Manteles': '🍽️',
+  'Disfraces': '👑',
+};
+---
+
+<Layout
+  title="Productos - Cotillón Festi"
+  description="Explorá nuestro catálogo completo de productos de cotillón para tu fiesta"
+>
+  <!-- Header de página -->
+  <section class="relative py-16 overflow-hidden">
+    <div class="absolute inset-0 gradient-bg opacity-90"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-4">
+        Todos los Productos
+      </h1>
+      <p class="text-xl text-white/80 max-w-2xl mx-auto">
+        Todo lo que necesitás para tu celebración en un solo lugar
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50 productos-catalogo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Filtros de categoría -->
+      <div id="category-filters" class="flex flex-wrap justify-center gap-3 mb-10">
+        <button
+          data-category="todos"
+          class="filter-btn active px-5 py-2 rounded-full font-medium transition-all duration-200 cursor-pointer"
+        >
+          Todos ({productos.length})
+        </button>
+        {categorias.map(cat => (
+          <button
+            data-category={cat}
+            class="filter-btn px-5 py-2 rounded-full font-medium transition-all duration-200 cursor-pointer"
+          >
+            {categoriaIconos[cat] || '🎉'} {cat} ({productos.filter(p => p.categoria === cat).length})
+          </button>
+        ))}
+      </div>
+
+      <!-- Grid de productos -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {productos.map(prod => (
+          <div class="product-item" data-category={prod.categoria}>
+            <ProductCard producto={prod} />
+          </div>
+        ))}
+      </div>
+
+      <!-- Mensaje sin resultados -->
+      <div id="no-results" class="productos-no-results hidden text-center py-20">
+        <div class="text-6xl mb-4">🔍</div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-2">No encontramos productos</h3>
+        <p class="text-gray-600">Probá con otra categoría o volvé a ver todos los productos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-white productos-cta">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-extrabold text-gray-800 mb-4">
+        ¿No encontrás lo que buscás?
+      </h2>
+      <p class="text-gray-600 mb-6">
+        Contactanos y te ayudamos a conseguir exactamente lo que necesitás para tu evento.
+      </p>
+      <a href="/contacto" class="btn-primary inline-block">
+        Consultanos por WhatsApp
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .filter-btn {
+    @apply bg-white text-gray-700 hover:bg-pink-50 hover:text-pink-500 shadow;
+  }
+
+  .filter-btn.active {
+    @apply bg-gradient-to-r from-pink-500 to-violet-500 text-white shadow-lg;
+  }
+
+  .product-item {
+    transition: all 0.3s ease;
+  }
+
+  .product-item.hidden-item {
+    display: none;
+  }
+</style>
+
+<script>
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const productItems = document.querySelectorAll('.product-item');
+  const noResults = document.getElementById('no-results');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const category = btn.getAttribute('data-category');
+      let visibleCount = 0;
+
+      productItems.forEach(item => {
+        const itemCategory = item.getAttribute('data-category');
+        if (category === 'todos' || itemCategory === category) {
+          item.classList.remove('hidden-item');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden-item');
+        }
+      });
+
+      if (noResults) {
+        if (visibleCount === 0) {
+          noResults.classList.remove('hidden');
+        } else {
+          noResults.classList.add('hidden');
+        }
+      }
+    });
+  });
+</script>

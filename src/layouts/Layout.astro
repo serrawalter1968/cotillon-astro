@@ -1,0 +1,132 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import { ViewTransitions } from 'astro:transitions';
+import '../styles/global.css';
+
+const { title = 'Cotillón Festi', description = 'Todo para tu fiesta en un solo lugar' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <ViewTransitions />
+  </head>
+  <body class="bg-gray-50 min-h-screen page-transition">
+    <div id="page-loader" class="fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-pink-500 via-purple-500 to-violet-500 transition-all duration-500 pointer-events-none">
+      <div class="loader-content text-center">
+        <div class="w-16 h-16 mx-auto mb-4 bg-white rounded-full flex items-center justify-center animate-pulse">
+          <span class="text-3xl">🎉</span>
+        </div>
+        <p class="text-white font-bold text-lg animate-pulse">Cargando...</p>
+      </div>
+    </div>
+    <Header />
+    <main class="main-content transition-fade">
+      <slot />
+    </main>
+    <Footer />
+    <CartDrawer />
+  </body>
+</html>
+
+<style is:global>
+  @keyframes pageEnter {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pageExit {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes loaderHide {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes loaderShow {
+    from {
+      opacity: 0;
+      visibility: visible;
+    }
+    to {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  .main-content {
+    animation: pageEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  :root {
+    --astro-loader-bg: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #6366f1 100%);
+  }
+
+  ::view-transition-old(root) {
+    animation: pageExit 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  ::view-transition-new(root) {
+    animation: pageEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  #page-loader {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .page-transition:has(::view-transition-old(root)) #page-loader {
+    animation: loaderShow 0.3s ease forwards;
+  }
+
+  .page-transition:not(:has(::view-transition-old(root))) #page-loader {
+    animation: loaderHide 0.5s 0.3s ease forwards;
+  }
+</style>
+
+<script>
+  function hideLoader() {
+    const loader = document.getElementById('page-loader');
+    if (loader) {
+      loader.style.opacity = '0';
+      loader.style.visibility = 'hidden';
+    }
+  }
+
+  function showLoader() {
+    const loader = document.getElementById('page-loader');
+    if (loader) {
+      loader.style.opacity = '1';
+      loader.style.visibility = 'visible';
+    }
+  }
+
+  document.addEventListener('astro:before-preparation', showLoader);
+  document.addEventListener('astro:after-swap', hideLoader);
+  document.addEventListener('astro:page-load', hideLoader);
+
+  hideLoader();
+</script>

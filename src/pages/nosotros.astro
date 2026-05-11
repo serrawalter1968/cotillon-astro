@@ -1,0 +1,141 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const stats = [
+  { numero: '10+', label: 'Años de experiencia' },
+  { numero: '5000+', label: 'Clientes felices' },
+  { numero: '200+', label: 'Productos disponibles' },
+  { numero: '98%', label: 'Satisfacción' },
+];
+
+const valores = [
+  {
+    icono: '❤️',
+    titulo: 'Pasión por la fiesta',
+    descripcion: 'Amamos lo que hacemos y eso se refleja en cada producto que seleccionamos para vos.',
+  },
+  {
+    icono: '🤝',
+    titulo: 'Compromiso',
+    descripcion: 'Nos comprometemos con cada cliente para que su evento sea exactamente como lo soñó.',
+  },
+  {
+    icono: '⭐',
+    titulo: 'Calidad',
+    descripcion: 'Trabajamos con los mejores proveedores para garantizar productos de primera calidad.',
+  },
+  {
+    icono: '💡',
+    titulo: 'Innovación',
+    descripcion: 'Siempre buscamos las últimas tendencias en decoración y artículos de fiesta.',
+  },
+];
+---
+
+<Layout
+  title="Sobre Nosotros - Cotillón Festi"
+  description="Conocé nuestra historia y por qué somos la casa de cotillón preferida"
+>
+  <!-- Header -->
+  <section class="relative py-16 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-amber-500 via-pink-500 to-violet-500 opacity-90"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-4">Sobre Nosotros</h1>
+      <p class="text-xl text-white/80 max-w-2xl mx-auto">
+        Más de una década haciendo realidad las fiestas más increíbles
+      </p>
+    </div>
+  </section>
+
+  <!-- Historia -->
+  <section class="py-20 bg-white nosotros-historia">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-6">
+            Nuestra <span class="text-gradient">Historia</span>
+          </h2>
+          <div class="space-y-4 text-gray-600">
+            <p>
+              <strong class="text-gray-800">Cotillón Festi</strong> nació en 2014 como un pequeño emprendimiento
+              familiar con un sueño: convertirnos en el lugar donde cada persona pudiera encontrar todo lo
+              necesario para hacer de su celebración un momento inolvidable.
+            </p>
+            <p>
+              Lo que empezó como un pequeño local de barrio, hoy es un referente en el rubro del cotillón
+              en Buenos Aires. Nuestra clave siempre fue la misma: <strong class="text-gray-800">escuchar a nuestros
+              clientes</strong>, ofrecer productos de calidad y precios accesibles, y ponerle corazón a cada venta.
+            </p>
+            <p>
+              Hoy contamos con más de 200 productos disponibles, desde los clásicos de siempre hasta las
+              últimas tendencias en decoración y artículos de fiesta. Seguimos siendo ese mismo emprendimiento
+              familiar, pero con la experiencia y el cariño de miles de clientes satisfechos.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="w-full h-80 bg-gradient-to-br from-pink-200 to-violet-200 rounded-3xl flex items-center justify-center">
+            <div class="text-center">
+              <div class="text-8xl mb-4 animate-bounce-slow">🎉</div>
+              <p class="text-xl font-bold text-gray-700">Desde 2014</p>
+              <p class="text-gray-600">Haciendo fiestas increíbles</p>
+            </div>
+          </div>
+          <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-yellow-200 rounded-2xl -z-10"></div>
+          <div class="absolute -top-4 -left-4 w-24 h-24 bg-pink-200 rounded-full -z-10"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estadísticas -->
+  <section class="py-16 bg-gradient-to-r from-pink-500 to-violet-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        {stats.map(stat => (
+          <div class="text-center text-white">
+            <div class="text-4xl md:text-5xl font-extrabold mb-2">{stat.numero}</div>
+            <div class="text-white/80 text-sm md:text-base">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Valores -->
+  <section class="py-20 bg-gray-50 nosotros-valores">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="section-title">Nuestros Valores</h2>
+      <p class="section-subtitle">
+        Los principios que nos guían todos los días
+      </p>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {valores.map(val => (
+          <div class="nosotros-valores-card bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300">
+            <div class="text-5xl mb-4">{val.icono}</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-3">{val.titulo}</h3>
+            <p class="text-gray-600">{val.descripcion}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-white nosotros-cta">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-4">
+        ¿Querés conocernos?
+      </h2>
+      <p class="text-gray-600 text-lg mb-8">
+        Visitanos en nuestro local o escribinos. ¡Te esperamos!
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/contacto" class="btn-primary">Contactanos</a>
+        <a href="/productos" class="btn-secondary">Ver Productos</a>
+      </div>
+    </div>
+  </section>
+</Layout>

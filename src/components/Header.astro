@@ -1,0 +1,85 @@
+---
+import CartIcon from './CartIcon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const navLinks = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Productos', href: '/productos' },
+  { label: 'Nosotros', href: '/nosotros' },
+  { label: 'Contacto', href: '/contacto' },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-sm hover:shadow-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 group">
+        <div class="w-10 h-10 bg-gradient-to-br from-pink-500 to-violet-500 rounded-xl flex items-center justify-center transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 ease-out">
+          <span class="text-white text-xl group-hover:animate-bounce-slow">🎉</span>
+        </div>
+        <span class="text-xl font-extrabold bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent group-hover:text-gradient transition-all duration-300">
+          Cotillón Festi
+        </span>
+      </a>
+
+      <!-- Nav Desktop -->
+      <nav class="hidden md:flex items-center gap-1">
+        {navLinks.map(link => (
+          <a
+            href={link.href}
+            class="px-4 py-2 rounded-full text-gray-700 dark:text-gray-200 font-medium hover:text-pink-500 hover:bg-pink-50 dark:hover:bg-gray-800 transition-all duration-300 hover:-translate-y-0.5"
+          >
+            {link.label}
+          </a>
+        ))}
+        <a href="/contacto" class="ml-4 btn-primary text-sm hover:animate-wiggle">
+          Cotizar Ahora
+        </a>
+        <CartIcon />
+        <ThemeToggle />
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300" aria-label="Menú">
+        <svg id="menu-icon" class="w-6 h-6 text-gray-700 dark:text-gray-200 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4">
+      <nav class="flex flex-col gap-1">
+        {navLinks.map(link => (
+          <a
+            href={link.href}
+            class="px-4 py-3 rounded-xl text-gray-700 dark:text-gray-200 font-medium hover:text-pink-500 hover:bg-pink-50 dark:hover:bg-gray-800 transition-all duration-300"
+          >
+            {link.label}
+          </a>
+        ))}
+        <a href="/contacto" class="mx-4 mt-2 btn-primary text-center text-sm">
+          Cotizar Ahora
+        </a>
+        <div class="mx-4 mt-2 flex items-center justify-center gap-2">
+          <CartIcon />
+          <ThemeToggle />
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Spacer for fixed header -->
+<div class="h-16 md:h-20"></div>
+
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+
+  menuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+</script>
